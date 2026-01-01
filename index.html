@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RockPaperScissorsGame</title>
+    
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+    <div id="main-div">
+        <p id="heading">Rock Paper Scissor Game</p>
+        <div id="div-images">
+
+            <button onclick="
+                playGame('Rock');
+            " class="button-images"><img src="./images/Rock.png" alt="rock" class="images"></button>
+
+            <button onclick="
+                playGame('Paper');
+            " class="button-images"><img src="./images/Paper.png" alt="paper" class="images"></button>
+
+            <button onclick="
+                playGame('Scissor'); 
+            " class="button-images"><img src="./images/Scissor.png" alt="scissor" class="images"></button>
+        </div>
+        <p id="js-win"></p>
+        <p id="js-result"></p>
+        <p id="js-scores"></p>
+        <button onclick="
+            score.wins=0;
+            score.loses=0;
+            score.tie=0;
+            localStorage.removeItem('score');
+            document.querySelector('#js-win').innerHTML=``;
+            document.querySelector('#js-result').innerHTML=`Game Has Been Reset`;
+            updateScore();
+            // alert('Game has been Reset');
+        " class="reset-button">Reset Game</button>
+    </div>
+    <script src="./index.js"></script>
+
+</body>
+
+</html>
